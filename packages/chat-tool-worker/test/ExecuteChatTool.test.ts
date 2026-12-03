@@ -330,39 +330,9 @@ test('executeChatTool dispatches list_files tool', async () => {
   })
 })
 
-test('executeChatTool dispatches open_preview tool', async () => {
+test.each(['open_preview', 'openEditor', 'read_file'])('executeChatTool dispatches %s tool', async (name) => {
   const result = await ExecuteChatTool.executeChatTool(
-    'open_preview',
-    JSON.stringify({
-      uri: '/test/playground/index.js',
-    }),
-    options,
-  )
-
-  expect(result).toEqual({
-    error: 'Invalid argument: uri must be an absolute URI.',
-    errorCode: 'E_INVALID_URI',
-  })
-})
-
-test('executeChatTool dispatches openEditor tool', async () => {
-  const result = await ExecuteChatTool.executeChatTool(
-    'openEditor',
-    JSON.stringify({
-      uri: '/test/playground/index.js',
-    }),
-    options,
-  )
-
-  expect(result).toEqual({
-    error: 'Invalid argument: uri must be an absolute URI.',
-    errorCode: 'E_INVALID_URI',
-  })
-})
-
-test('executeChatTool dispatches read_file tool', async () => {
-  const result = await ExecuteChatTool.executeChatTool(
-    'read_file',
+    name,
     JSON.stringify({
       uri: '/test/playground/index.js',
     }),

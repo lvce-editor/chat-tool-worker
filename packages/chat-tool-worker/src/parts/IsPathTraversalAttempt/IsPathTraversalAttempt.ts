@@ -5,13 +5,7 @@ export const isPathTraversalAttempt = (path: string): boolean => {
   if (!path) {
     return false
   }
-  if (path.startsWith('/') || path.startsWith('\\')) {
-    return true
-  }
-  if (path.startsWith('file://')) {
-    return true
-  }
-  if (WINDOWS_ABSOLUTE_PATH_REGEX.test(path)) {
+  if (path.startsWith('/') || path.startsWith('\\') || path.startsWith('file://') || WINDOWS_ABSOLUTE_PATH_REGEX.test(path)) {
     return true
   }
   const segments = path.split(PATH_SEGMENT_SPLIT_REGEX)
