@@ -2,20 +2,6 @@ import { RendererWorker, TerminalProcess } from '@lvce-editor/rpc-registry'
 import type { ExecuteToolOptions, ToolResponse } from '../Types/Types.ts'
 import { getToolErrorPayload } from '../GetToolErrorPayload/GetToolErrorPayload.ts'
 
-type ExecuteShellCommandSuccessResult = {
-  readonly exitCode: number | null
-  readonly stderr: string
-  readonly stdout: string
-}
-
-type ExecuteShellCommandErrorResult = {
-  readonly errorCode: string | undefined
-  readonly errorMessage: string
-  readonly errorStack: string | undefined
-}
-
-type ExecuteShellCommandResult = ExecuteShellCommandSuccessResult | ExecuteShellCommandErrorResult
-
 type RunInTerminalOptions = {
   readonly shell: string
   readonly command: string
@@ -29,8 +15,7 @@ const getRunInTerminalOptions = (args: Readonly<Record<string, unknown>>): RunIn
     return undefined
   }
 
-  const candidate = options as Record<string, unknown>
-  const { command, explanation, goal, shell } = candidate
+  const { command, explanation, goal, shell } = options as Record<string, unknown>
   if (typeof command !== 'string' || typeof explanation !== 'string' || typeof goal !== 'string' || typeof shell !== 'string') {
     return undefined
   }
@@ -52,6 +37,17 @@ export const executeRunInTerminalTool = async (args: Readonly<Record<string, unk
   }
 
   try {
+    type ExecuteShellCommandErrorResult = {
+      readonly errorCode: string | undefined
+      readonly errorMessage: string
+      readonly errorStack: string | undefined
+    }
+    type ExecuteShellCommandSuccessResult = {
+      readonly exitCode: number | null
+      readonly stderr: string
+      readonly stdout: string
+    }
+    type ExecuteShellCommandResult = ExecuteShellCommandSuccessResult | ExecuteShellCommandErrorResult
     const workspaceUri = await RendererWorker.getWorkspacePath()
     const result = (await TerminalProcess.invoke('Terminal.executeShellCommand', {
       args: ['-c', runInTerminalOptions.command],

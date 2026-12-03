@@ -4,7 +4,7 @@ export const parseToolArguments = (rawArguments: unknown): Record<string, unknow
   }
 
   if (typeof rawArguments !== 'string') {
-    return rawArguments as any
+    return rawArguments as Record<string, unknown>
   }
 
   try {

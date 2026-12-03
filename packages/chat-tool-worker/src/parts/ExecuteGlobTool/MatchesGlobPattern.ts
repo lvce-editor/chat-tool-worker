@@ -1,13 +1,13 @@
 /**
- * Matches a string against a glob pattern
- * Supported patterns:
- * - * matches any characters except /
- * - ? matches a single character except /
- * - ** matches any characters including /
- * - [abc] matches a, b, or c
- * - [!abc] matches any character except a, b, c
- * - [a-z] matches any character between a and z
- */
+Matches a string against a glob pattern
+Supported patterns:
+- * matches any characters except /
+- ? matches a single character except /
+- ** matches any characters including /
+- [abc] matches a, b, or c
+- [!abc] matches any character except a, b, c
+- [a-z] matches any character between a and z
+*/
 
 const REGEX_SPECIAL_CHARS_REGEX = /[.*+?^${}()|[\]\\]/g
 const LEADING_DOT_SLASH_REGEX = /^\.\//g

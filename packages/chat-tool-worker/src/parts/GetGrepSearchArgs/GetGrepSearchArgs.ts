@@ -22,22 +22,15 @@ const isOutputFormat = (value: unknown): value is GrepSearchArgs['outputFormat']
 
 export const getGrepSearchArgs = (args: Readonly<Record<string, unknown>>): GrepSearchArgs | undefined => {
   const { includeIgnoredFiles, includePattern, isRegexp, maxResults, outputFormat, query, useDefaultExcludes } = args
-  if (!isString(query) || !isBoolean(isRegexp)) {
-    return undefined
-  }
-  if (!isOptional(includePattern, isString)) {
-    return undefined
-  }
-  if (!isOptional(maxResults, isNumber)) {
-    return undefined
-  }
-  if (!isOptional(includeIgnoredFiles, isBoolean)) {
-    return undefined
-  }
-  if (!isOptional(useDefaultExcludes, isBoolean)) {
-    return undefined
-  }
-  if (!isOptional(outputFormat, isOutputFormat)) {
+  if (
+    !isString(query) ||
+    !isBoolean(isRegexp) ||
+    !isOptional(includePattern, isString) ||
+    !isOptional(maxResults, isNumber) ||
+    !isOptional(includeIgnoredFiles, isBoolean) ||
+    !isOptional(useDefaultExcludes, isBoolean) ||
+    !isOptional(outputFormat, isOutputFormat)
+  ) {
     return undefined
   }
   return {
@@ -47,6 +40,6 @@ export const getGrepSearchArgs = (args: Readonly<Record<string, unknown>>): Grep
     ...(outputFormat !== undefined && { outputFormat }),
     isRegexp,
     query,
-    useDefaultExcludes: useDefaultExcludes === undefined ? true : useDefaultExcludes,
+    useDefaultExcludes: useDefaultExcludes ?? true,
   }
 }

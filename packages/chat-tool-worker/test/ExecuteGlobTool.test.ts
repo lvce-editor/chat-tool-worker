@@ -5,7 +5,7 @@ import { executeGlobTool } from '../src/parts/ExecuteGlobTool/ExecuteGlobTool.ts
 
 const baseUri = 'file:///test/workspace'
 
-const executeGlob = (pattern: string): any => {
+const executeGlob = (pattern: string): unknown => {
   return executeGlobTool({ baseUri, pattern }, {} as never)
 }
 

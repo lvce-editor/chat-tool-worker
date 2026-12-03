@@ -7,6 +7,10 @@ type RgArgs = {
   readonly ['-n']?: boolean
 }
 
+const outputModes: readonly unknown[] = ['content', 'files_with_matches', 'count']
+
+const isOutputMode = (mode: unknown): mode is NonNullable<RgArgs['output_mode']> => outputModes.includes(mode)
+
 const getRgArgs = (args: Readonly<Record<string, unknown>>): RgArgs | undefined => {
   const { '-n': lineNumbers, output_mode, path, pattern } = args
   if (typeof pattern !== 'string') {
@@ -15,7 +19,7 @@ const getRgArgs = (args: Readonly<Record<string, unknown>>): RgArgs | undefined 
   if (path !== undefined && typeof path !== 'string') {
     return undefined
   }
-  if (output_mode !== undefined && output_mode !== 'content' && output_mode !== 'files_with_matches' && output_mode !== 'count') {
+  if (output_mode !== undefined && !isOutputMode(output_mode)) {
     return undefined
   }
   if (lineNumbers !== undefined && typeof lineNumbers !== 'boolean') {
