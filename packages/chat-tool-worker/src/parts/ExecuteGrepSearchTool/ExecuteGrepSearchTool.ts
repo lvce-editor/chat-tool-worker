@@ -19,9 +19,9 @@ export const executeGrepSearchTool = async (args: Readonly<Record<string, unknow
     const workspaceUri = await RendererWorker.getWorkspacePath()
     const scheme = getScheme(workspaceUri)
     if (scheme === '' || scheme === 'file') {
-      return executeFileGrepSearch(workspaceUri, grepSearchArgs)
+      return await executeFileGrepSearch(workspaceUri, grepSearchArgs)
     }
-    return executeMemoryGrepSearch(workspaceUri, grepSearchArgs, options)
+    return await executeMemoryGrepSearch(workspaceUri, grepSearchArgs, options)
   } catch (error) {
     return {
       ...getToolErrorPayload(error),

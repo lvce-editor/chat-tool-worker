@@ -48,4 +48,5 @@ export type LegacyMemoryMatch = {
   readonly preview?: string
 }
 
-export type LegacyMemorySearchResult = readonly [string, readonly LegacyMemoryMatch[]]
+// Legacy memory search results arrive over RPC without validation, so entries may be missing.
+export type LegacyMemorySearchResult = readonly [string, readonly (LegacyMemoryMatch | null | undefined)[]]
