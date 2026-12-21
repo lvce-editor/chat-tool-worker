@@ -12,7 +12,7 @@ test('executeRgTool returns mock rg output', async () => {
     {} as never,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     arguments: {
       '-n': true,
       output_mode: 'content',
@@ -32,7 +32,7 @@ test('executeRgTool validates rg argument shape', async () => {
     {} as never,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error:
       'Invalid argument: rg requires pattern (string), optional path (string), optional output_mode ("content" | "files_with_matches" | "count"), and optional -n (boolean).',
   })

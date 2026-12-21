@@ -56,7 +56,7 @@ test('searchTextManual returns sorted results across nested files', async () => 
 
   const result = await searchTextManual(workspaceUri, searchOptions)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       column: 1,
       line: 1,
@@ -76,7 +76,7 @@ test('searchTextManual returns sorted results across nested files', async () => 
       uri: `${workspaceUri}/zeta.ts`,
     },
   ])
-  expect(fileSystemMockRpc.invocations).toEqual([
+  expect(fileSystemMockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', workspaceUri],
     ['FileSystem.readDirWithFileTypes', `${workspaceUri}/src`],
     ['FileSystem.readFile', `${workspaceUri}/src/alpha.ts`],
@@ -111,7 +111,7 @@ test('searchTextManual respects excludes and ignores unreadable nested directori
     exclude: ['ignored/**', '**/*.md'],
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       column: 1,
       line: 1,
@@ -119,7 +119,7 @@ test('searchTextManual respects excludes and ignores unreadable nested directori
       uri: `${workspaceUri}/src/main.ts`,
     },
   ])
-  expect(fileSystemMockRpc.invocations).toEqual([
+  expect(fileSystemMockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', workspaceUri],
     ['FileSystem.readDirWithFileTypes', `${workspaceUri}/src`],
     ['FileSystem.readDirWithFileTypes', `${workspaceUri}/src/broken`],
@@ -135,5 +135,5 @@ test('searchTextManual returns root directory errors', async () => {
   })
 
   await expect(searchTextManual(workspaceUri, searchOptions)).rejects.toThrow('failed to read workspace')
-  expect(fileSystemMockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', workspaceUri]])
+  expect(fileSystemMockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', workspaceUri]])
 })

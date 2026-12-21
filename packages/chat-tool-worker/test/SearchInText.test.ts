@@ -23,7 +23,7 @@ const getOptions = (
 test('searchInText finds plain text matches across lines case-insensitively', () => {
   const result = searchInText('Alpha needle\nNeedle needle', uri, getOptions())
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       column: 7,
       line: 1,
@@ -48,7 +48,7 @@ test('searchInText finds plain text matches across lines case-insensitively', ()
 test('searchInText respects matchCase for plain text searches', () => {
   const result = searchInText('needle\nNeedle\nNEEDLE', uri, getOptions({ matchCase: true }))
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       column: 1,
       line: 1,
@@ -61,7 +61,7 @@ test('searchInText respects matchCase for plain text searches', () => {
 test('searchInText filters plain text matches to whole words', () => {
   const result = searchInText('needle needled (needle)', uri, getOptions({ matchWholeWord: true }))
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       column: 1,
       line: 1,
@@ -80,7 +80,7 @@ test('searchInText filters plain text matches to whole words', () => {
 test('searchInText finds regex matches across multiple lines', () => {
   const result = searchInText('cat bat\ncatalog cat', uri, getOptions({ isRegex: true, value: '[bc]at' }))
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       column: 1,
       line: 1,
@@ -111,7 +111,7 @@ test('searchInText finds regex matches across multiple lines', () => {
 test('searchInText applies whole-word filtering to regex matches', () => {
   const result = searchInText('cat scatter cat', uri, getOptions({ isRegex: true, matchWholeWord: true, value: 'cat' }))
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       column: 1,
       line: 1,
@@ -130,7 +130,7 @@ test('searchInText applies whole-word filtering to regex matches', () => {
 test('searchInText returns no matches for an empty query', () => {
   const result = searchInText('needle', uri, getOptions({ value: '' }))
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('searchInText throws for invalid regex input', () => {

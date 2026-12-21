@@ -10,7 +10,7 @@ const options = {
 
 test('executeChatTool returns unknown tool error', async () => {
   const result = await ExecuteChatTool.executeChatTool('does_not_exist', '{}', options)
-  expect(result).toEqual({ error: 'Unknown tool: does_not_exist' })
+  expect(result).toStrictEqual({ error: 'Unknown tool: does_not_exist' })
 })
 
 test('executeChatTool dispatches search_text tool', async () => {
@@ -63,7 +63,7 @@ test('executeChatTool dispatches search_text tool', async () => {
     }),
     options,
   )
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     results: [
       {
         column: 4,
@@ -79,8 +79,8 @@ test('executeChatTool dispatches search_text tool', async () => {
       },
     ],
   })
-  expect(rendererMockRpc.invocations).toEqual([['Workspace.getPath']])
-  expect(fileSystemMockRpc.invocations).toEqual([
+  expect(rendererMockRpc.invocations).toStrictEqual([['Workspace.getPath']])
+  expect(fileSystemMockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', 'file:///workspace'],
     ['FileSystem.readDirWithFileTypes', 'file:///workspace/src'],
     ['FileSystem.readFile', 'file:///workspace/src/main.ts'],
@@ -99,7 +99,7 @@ test('executeChatTool dispatches rename tool', async () => {
     }),
     options,
   )
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: oldUri must be an absolute URI.',
     errorCode: 'E_INVALID_URI',
   })
@@ -116,7 +116,7 @@ test('executeChatTool dispatches edit_file tool', async () => {
     }),
     options,
   )
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: uri must be an absolute URI.',
     errorCode: 'E_INVALID_URI',
   })
@@ -146,13 +146,13 @@ test('executeChatTool dispatches run_in_terminal tool', async () => {
     }),
     options,
   )
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     exitCode: 0,
     stderr: '',
     stdout: 'hello from terminal',
   })
-  expect(rendererMockRpc.invocations).toEqual([['Workspace.getPath']])
-  expect(terminalProcessMockRpc.invocations).toEqual([
+  expect(rendererMockRpc.invocations).toStrictEqual([['Workspace.getPath']])
+  expect(terminalProcessMockRpc.invocations).toStrictEqual([
     [
       'Terminal.executeShellCommand',
       {
@@ -172,7 +172,7 @@ test('executeChatTool dispatches spawn_subagent tool', async () => {
     }),
     options,
   )
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ok: true,
     prompt: 'Summarize the current file',
     response: 'Hello From Sub agent - not yet implemented',
@@ -187,7 +187,7 @@ test('executeChatTool dispatches glob tool', async () => {
     }),
     options,
   )
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: baseUri must be an absolute URI.',
     errorCode: 'E_INVALID_URI',
   })
@@ -204,7 +204,7 @@ test('executeChatTool dispatches rg tool', async () => {
     }),
     options,
   )
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     arguments: {
       '-n': true,
       output_mode: 'content',
@@ -233,7 +233,7 @@ test('executeChatTool dispatches grep_search tool', async () => {
     }),
     options,
   )
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Workspace.getPath'],
     [
       'SearchProcess.invoke',
@@ -264,7 +264,7 @@ test('executeChatTool dispatches grep_search tool', async () => {
       },
     ],
   ])
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     result: 'No matches found.',
   })
 })
@@ -278,7 +278,7 @@ test('executeChatTool dispatches update_todo tool', async () => {
     options,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     message: 'TODO list updated',
     ok: true,
     previousTodos: '',
@@ -303,7 +303,7 @@ test('executeChatTool dispatches create_directory tool', async () => {
     options,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: uri must be an absolute URI.',
     errorCode: 'E_INVALID_URI',
   })
@@ -325,7 +325,7 @@ test('executeChatTool dispatches list_files tool', async () => {
     options,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: uri must be a real workspace folder URI. Call getWorkspaceUri first and use the returned workspaceUri value.',
   })
 })
@@ -339,7 +339,7 @@ test.each(['open_preview', 'openEditor', 'read_file'])('executeChatTool dispatch
     options,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: uri must be an absolute URI.',
     errorCode: 'E_INVALID_URI',
   })
@@ -347,7 +347,7 @@ test.each(['open_preview', 'openEditor', 'read_file'])('executeChatTool dispatch
 
 test('executeChatTool dispatches render_html tool', async () => {
   const result = await ExecuteChatTool.executeChatTool('render_html', JSON.stringify({}), options)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Missing required argument: html',
   })
 })
@@ -362,7 +362,7 @@ test('executeChatTool dispatches write_file tool', async () => {
     options,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: uri must be an absolute URI.',
     errorCode: 'E_INVALID_URI',
   })

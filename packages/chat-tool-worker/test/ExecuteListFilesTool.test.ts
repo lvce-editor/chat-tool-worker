@@ -13,8 +13,8 @@ test('executeListFilesTool returns readable entry types', async () => {
   })
 
   const result = await executeListFilesTool({ uri: 'file:///test/workspace' }, {} as never)
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', 'file:///test/workspace']])
-  expect(result).toEqual({
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', 'file:///test/workspace']])
+  expect(result).toStrictEqual({
     entries: [
       { name: 'package.json', type: 'file' },
       { name: 'src', type: 'folder' },
@@ -25,7 +25,7 @@ test('executeListFilesTool returns readable entry types', async () => {
 
 test('executeListFilesTool rejects placeholder workspace uri with actionable error', async () => {
   const result = await executeListFilesTool({ uri: 'file:///workspace' }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: uri must be a real workspace folder URI. Call getWorkspaceUri first and use the returned workspaceUri value.',
   })
 })

@@ -37,28 +37,28 @@ const mockEntry = (options: MockEntryOptions): MockEntry => ({
 
 test('executeGlobTool validates pattern is a non-empty string', async () => {
   const result = await executeGlobTool({ baseUri }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: pattern must be a non-empty string.',
   })
 })
 
 test('executeGlobTool rejects empty string pattern', async () => {
   const result = await executeGlobTool({ baseUri, pattern: '' }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: pattern must be a non-empty string.',
   })
 })
 
 test('executeGlobTool rejects non-string pattern', async () => {
   const result = await executeGlobTool({ baseUri, pattern: 123 }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: pattern must be a non-empty string.',
   })
 })
 
 test('executeGlobTool requires baseUri to be an absolute uri', async () => {
   const result = await executeGlobTool({ pattern: '*.ts' }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: baseUri must be an absolute URI.',
     errorCode: 'E_INVALID_URI',
   })
@@ -66,7 +66,7 @@ test('executeGlobTool requires baseUri to be an absolute uri', async () => {
 
 test('executeGlobTool rejects placeholder workspace uri with actionable error', async () => {
   const result = await executeGlobTool({ baseUri: 'file:///workspace', pattern: '*.ts' }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     baseUri: 'file:///workspace',
     error: 'Invalid argument: baseUri must be a real workspace folder URI. Call getWorkspaceUri first and use the returned workspaceUri value.',
   })
@@ -87,12 +87,12 @@ test('executeGlobTool matches files with simple * pattern', async () => {
   })
 
   const result = await executeGlob('src/*.ts')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
   const expectedItems = {
     paths: ['src/main.ts', 'src/utils.ts'],
     pattern: 'src/*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool matches all files with pattern *', async () => {
@@ -110,12 +110,12 @@ test('executeGlobTool matches all files with pattern *', async () => {
   })
 
   const result = await executeGlob('src/*')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
   const expectedItems = {
     paths: ['src/config.json', 'src/main.ts', 'src/utils.ts'],
     pattern: 'src/*',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool matches with ? single character wildcard', async () => {
@@ -129,12 +129,12 @@ test('executeGlobTool matches with ? single character wildcard', async () => {
   })
 
   const result = await executeGlob('src/?.ts')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
   const expectedItems = {
     paths: ['src/a.ts', 'src/b.ts'],
     pattern: 'src/?.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool filters directories with * pattern', async () => {
@@ -148,12 +148,12 @@ test('executeGlobTool filters directories with * pattern', async () => {
   })
 
   const result = await executeGlob('src/*.ts')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
   const expectedItems = {
     paths: ['src/main.ts'],
     pattern: 'src/*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool recursively matches with ** pattern', async () => {
@@ -173,7 +173,7 @@ test('executeGlobTool recursively matches with ** pattern', async () => {
   })
 
   const result = await executeGlob('src/**/*.ts')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', `${baseUri}/src`],
     ['FileSystem.readDirWithFileTypes', `${baseUri}/src/subdir`],
     ['FileSystem.readDirWithFileTypes', `${baseUri}/src/subdir/nested`],
@@ -182,7 +182,7 @@ test('executeGlobTool recursively matches with ** pattern', async () => {
     paths: ['src/main.ts', 'src/subdir/index.ts', 'src/subdir/nested/deep.ts'],
     pattern: 'src/**/*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool matches with ** at the beginning for deep search', async () => {
@@ -205,7 +205,7 @@ test('executeGlobTool matches with ** at the beginning for deep search', async (
   })
 
   const result = await executeGlob('**/test/*.ts')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', baseUri],
     ['FileSystem.readDirWithFileTypes', `${baseUri}/test`],
     ['FileSystem.readDirWithFileTypes', `${baseUri}/src`],
@@ -215,7 +215,7 @@ test('executeGlobTool matches with ** at the beginning for deep search', async (
     paths: ['test/Main.test.ts'],
     pattern: '**/test/*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool handles ** matching everything recursively', async () => {
@@ -235,7 +235,7 @@ test('executeGlobTool handles ** matching everything recursively', async () => {
   })
 
   const result = await executeGlob('**/*.ts')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', baseUri],
     ['FileSystem.readDirWithFileTypes', `${baseUri}/dir`],
     ['FileSystem.readDirWithFileTypes', `${baseUri}/dir/nested`],
@@ -244,7 +244,7 @@ test('executeGlobTool handles ** matching everything recursively', async () => {
     paths: ['a.ts', 'dir/b.ts', 'dir/nested/c.ts'],
     pattern: '**/*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool excludes .git directory by default', async () => {
@@ -264,7 +264,7 @@ test('executeGlobTool excludes .git directory by default', async () => {
   })
 
   const result = await executeGlob('**/*.ts')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', baseUri],
     ['FileSystem.readDirWithFileTypes', `${baseUri}/src`],
   ])
@@ -272,7 +272,7 @@ test('executeGlobTool excludes .git directory by default', async () => {
     paths: ['main.ts'],
     pattern: '**/*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool excludes node_modules directory by default', async () => {
@@ -289,12 +289,12 @@ test('executeGlobTool excludes node_modules directory by default', async () => {
   })
 
   const result = await executeGlob('**/*.ts')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', baseUri]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', baseUri]])
   const expectedItems = {
     paths: ['main.ts'],
     pattern: '**/*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool excludes multiple default ignored directories', async () => {
@@ -316,7 +316,7 @@ test('executeGlobTool excludes multiple default ignored directories', async () =
   })
 
   const result = await executeGlob('**/*.ts')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', baseUri],
     ['FileSystem.readDirWithFileTypes', `${baseUri}/src`],
   ])
@@ -324,7 +324,7 @@ test('executeGlobTool excludes multiple default ignored directories', async () =
     paths: ['src/main.ts'],
     pattern: '**/*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool does not recursively walk into symlinks', async () => {
@@ -341,12 +341,12 @@ test('executeGlobTool does not recursively walk into symlinks', async () => {
   })
 
   const result = await executeGlob('**/*.ts')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', baseUri]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', baseUri]])
   const expectedItems = {
     paths: ['main.ts'],
     pattern: '**/*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool returns empty array when no matches found', async () => {
@@ -360,12 +360,12 @@ test('executeGlobTool returns empty array when no matches found', async () => {
   })
 
   const result = await executeGlob('*.ts')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', baseUri]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', baseUri]])
   const expectedItems = {
     paths: [],
     pattern: '*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool handles nested pattern with no matches', async () => {
@@ -382,7 +382,7 @@ test('executeGlobTool handles nested pattern with no matches', async () => {
   })
 
   const result = await executeGlob('src/**/*.ts')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', `${baseUri}/src`],
     ['FileSystem.readDirWithFileTypes', `${baseUri}/src/utils`],
   ])
@@ -390,7 +390,7 @@ test('executeGlobTool handles nested pattern with no matches', async () => {
     paths: [],
     pattern: 'src/**/*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool handles empty directory', async () => {
@@ -407,12 +407,12 @@ test('executeGlobTool handles empty directory', async () => {
   })
 
   const result = await executeGlob('empty/**/*.ts')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/empty`]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/empty`]])
   const expectedItems = {
     paths: [],
     pattern: 'empty/**/*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool handles single file pattern without directory', async () => {
@@ -426,12 +426,12 @@ test('executeGlobTool handles single file pattern without directory', async () =
   })
 
   const result = await executeGlob('*.md')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', baseUri]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', baseUri]])
   const expectedItems = {
     paths: ['README.md'],
     pattern: '*.md',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool preserves path order consistency', async () => {
@@ -445,12 +445,12 @@ test('executeGlobTool preserves path order consistency', async () => {
   })
 
   const result = await executeGlob('*.ts')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', baseUri]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', baseUri]])
   const expectedItems = {
     paths: ['a.ts', 'b.ts', 'c.ts'],
     pattern: '*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool handles paths with brackets in pattern', async () => {
@@ -464,12 +464,12 @@ test('executeGlobTool handles paths with brackets in pattern', async () => {
   })
 
   const result = await executeGlob('[ab].ts')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', baseUri]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', baseUri]])
   const expectedItems = {
     paths: ['a.ts', 'b.ts'],
     pattern: '[ab].ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool handles case sensitivity in extensions', async () => {
@@ -487,12 +487,12 @@ test('executeGlobTool handles case sensitivity in extensions', async () => {
   })
 
   const result = await executeGlob('*.ts')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', baseUri]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', baseUri]])
   const expectedItems = {
     paths: ['main.ts'],
     pattern: '*.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool handles multiple consecutive slashes', async () => {
@@ -506,12 +506,12 @@ test('executeGlobTool handles multiple consecutive slashes', async () => {
   })
 
   const result = await executeGlob('src//main.ts')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
   const expectedItems = {
     paths: ['src/main.ts'],
     pattern: 'src//main.ts',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool returns pattern in response', async () => {
@@ -521,12 +521,12 @@ test('executeGlobTool returns pattern in response', async () => {
 
   const pattern = '*.ts'
   const result = await executeGlob(pattern)
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', baseUri]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', baseUri]])
   const expectedItems = {
     paths: ['test.ts'],
     pattern,
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool handles pattern with trailing slash', async () => {
@@ -540,12 +540,12 @@ test('executeGlobTool handles pattern with trailing slash', async () => {
   })
 
   const result = await executeGlob('src/')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', `${baseUri}/src`]])
   const expectedItems = {
     paths: ['src/main.ts', 'src/nested'],
     pattern: 'src/',
   }
-  expect(result).toEqual(expectedItems)
+  expect(result).toStrictEqual(expectedItems)
 })
 
 test('executeGlobTool returns an error when file system worker globbing fails', async () => {
@@ -557,8 +557,8 @@ test('executeGlobTool returns an error when file system worker globbing fails', 
   })
 
   const result = await executeGlobTool({ baseUri, pattern: '**/*' }, {} as never)
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', baseUri]])
-  expect(result).toEqual({
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', baseUri]])
+  expect(result).toStrictEqual({
     error: 'Failed to glob: File system worker unavailable',
     pattern: '**/*',
   })

@@ -21,12 +21,12 @@ test('getToolErrorPayload returns error code when present', () => {
 
 test('getToolErrorPayload omits stack when missing', () => {
   const payload = GetToolErrorPayload.getToolErrorPayload('failure')
-  expect(payload).toEqual({ error: 'failure' })
+  expect(payload).toStrictEqual({ error: 'failure' })
 })
 
 test('getInvalidUriErrorPayload returns absolute URI error payload', () => {
   const payload = GetToolErrorPayload.getInvalidUriErrorPayload('uri')
-  expect(payload).toEqual({
+  expect(payload).toStrictEqual({
     error: 'Invalid argument: uri must be an absolute URI.',
     errorCode: 'E_INVALID_URI',
   })
@@ -34,7 +34,7 @@ test('getInvalidUriErrorPayload returns absolute URI error payload', () => {
 
 test('getInvalidUrlErrorPayload returns invalid URL payload', () => {
   const payload = GetToolErrorPayload.getInvalidUrlErrorPayload()
-  expect(payload).toEqual({
+  expect(payload).toStrictEqual({
     error: 'Invalid argument: invalid URL.',
     errorCode: 'E_INVALID_URI',
   })

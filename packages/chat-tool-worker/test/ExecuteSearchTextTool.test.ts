@@ -74,7 +74,7 @@ test('executeSearchTextTool searches workspace files recursively', async () => {
 
   const result = await executeSearchTextTool(getOptions(), {} as never)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     results: [
       {
         column: 7,
@@ -96,8 +96,8 @@ test('executeSearchTextTool searches workspace files recursively', async () => {
       },
     ],
   })
-  expect(rendererMockRpc.invocations).toEqual([['Workspace.getPath']])
-  expect(fileSystemMockRpc.invocations).toEqual([
+  expect(rendererMockRpc.invocations).toStrictEqual([['Workspace.getPath']])
+  expect(fileSystemMockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', workspaceUri],
     ['FileSystem.readFile', `${workspaceUri}/notes.md`],
     ['FileSystem.readDirWithFileTypes', `${workspaceUri}/src`],
@@ -120,7 +120,7 @@ test('executeSearchTextTool validates options object shape', async () => {
     {} as never,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error:
       'Invalid argument: options must include value (string), isRegex (boolean), matchCase (boolean), matchWholeWord (boolean), and exclude (string[]).',
   })
@@ -154,7 +154,7 @@ test('executeSearchTextTool respects exclude patterns for files and directories'
 
   const result = await executeSearchTextTool(getOptions({ exclude: ['ignored/**', '**/*.md'] }), {} as never)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     results: [
       {
         column: 1,
@@ -164,8 +164,8 @@ test('executeSearchTextTool respects exclude patterns for files and directories'
       },
     ],
   })
-  expect(rendererMockRpc.invocations).toEqual([['Workspace.getPath']])
-  expect(fileSystemMockRpc.invocations).toEqual([
+  expect(rendererMockRpc.invocations).toStrictEqual([['Workspace.getPath']])
+  expect(fileSystemMockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', workspaceUri],
     ['FileSystem.readDirWithFileTypes', `${workspaceUri}/src`],
     ['FileSystem.readFile', `${workspaceUri}/src/main.ts`],
@@ -191,7 +191,7 @@ test('executeSearchTextTool skips default excluded directories', async () => {
 
   const result = await executeSearchTextTool(getOptions(), {} as never)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     results: [
       {
         column: 1,
@@ -201,8 +201,8 @@ test('executeSearchTextTool skips default excluded directories', async () => {
       },
     ],
   })
-  expect(rendererMockRpc.invocations).toEqual([['Workspace.getPath']])
-  expect(fileSystemMockRpc.invocations).toEqual([
+  expect(rendererMockRpc.invocations).toStrictEqual([['Workspace.getPath']])
+  expect(fileSystemMockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', workspaceUri],
     ['FileSystem.readDirWithFileTypes', `${workspaceUri}/src`],
     ['FileSystem.readFile', `${workspaceUri}/src/main.ts`],
@@ -225,7 +225,7 @@ test('executeSearchTextTool supports whole-word regex searches', async () => {
 
   const result = await executeSearchTextTool(getOptions({ isRegex: true, matchWholeWord: true, value: 'cat' }), {} as never)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     results: [
       {
         column: 1,
@@ -241,8 +241,8 @@ test('executeSearchTextTool supports whole-word regex searches', async () => {
       },
     ],
   })
-  expect(rendererMockRpc.invocations).toEqual([['Workspace.getPath']])
-  expect(fileSystemMockRpc.invocations).toEqual([
+  expect(rendererMockRpc.invocations).toStrictEqual([['Workspace.getPath']])
+  expect(fileSystemMockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', workspaceUri],
     ['FileSystem.readFile', `${workspaceUri}/main.ts`],
   ])
@@ -251,7 +251,7 @@ test('executeSearchTextTool supports whole-word regex searches', async () => {
 test('executeSearchTextTool returns an error for invalid regex input', async () => {
   const result = await executeSearchTextTool(getOptions({ isRegex: true, value: '[' }), {} as never)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: options.value must be a valid regular expression.',
   })
 })
@@ -267,13 +267,13 @@ test('executeSearchTextTool returns workspace lookup errors', async () => {
 
   const result = await executeSearchTextTool(getOptions(), {} as never)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Error: failed to resolve workspace',
     errorCode: 'ENOENT',
     errorStack: expect.any(String),
     stack: expect.any(String),
   })
-  expect(rendererMockRpc.invocations).toEqual([['Workspace.getPath']])
+  expect(rendererMockRpc.invocations).toStrictEqual([['Workspace.getPath']])
 })
 
 test('executeSearchTextTool continues when reading one file fails', async () => {
@@ -300,7 +300,7 @@ test('executeSearchTextTool continues when reading one file fails', async () => 
 
   const result = await executeSearchTextTool(getOptions(), {} as never)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     results: [
       {
         column: 1,
@@ -310,8 +310,8 @@ test('executeSearchTextTool continues when reading one file fails', async () => 
       },
     ],
   })
-  expect(rendererMockRpc.invocations).toEqual([['Workspace.getPath']])
-  expect(fileSystemMockRpc.invocations).toEqual([
+  expect(rendererMockRpc.invocations).toStrictEqual([['Workspace.getPath']])
+  expect(fileSystemMockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', workspaceUri],
     ['FileSystem.readFile', `${workspaceUri}/broken.ts`],
     ['FileSystem.readFile', `${workspaceUri}/main.ts`],

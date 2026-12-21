@@ -4,7 +4,7 @@ import { executeSpawnSubagentTool } from '../src/parts/ExecuteSpawnSubagentTool/
 test('executeSpawnSubagentTool requires prompt', async () => {
   const result = await executeSpawnSubagentTool({}, {} as never)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Missing required argument: prompt',
   })
 })
@@ -17,7 +17,7 @@ test('executeSpawnSubagentTool returns placeholder response', async () => {
     {} as never,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ok: true,
     prompt: 'Review the selected code',
     response: 'Hello From Sub agent - not yet implemented',
