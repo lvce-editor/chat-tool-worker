@@ -15,7 +15,7 @@ const getTool = (name: string): ChatTool => {
 test('getBasicChatTools returns all expected tool names in order', () => {
   const tools = GetBasicChatTools.getBasicChatTools()
   const names = tools.map((tool) => tool.function.name)
-  expect(names).toEqual([
+  expect(names).toStrictEqual([
     'read_file',
     'write_file',
     'rename',
@@ -49,7 +49,7 @@ test('getBasicChatTools uses function tool type and object schema', () => {
 test('edit_file tool defines uri and range edit arguments', () => {
   const editFileTool = getTool('edit_file')
   const { parameters } = editFileTool.function
-  expect(parameters.required).toEqual(['uri', 'start', 'end', 'text'])
+  expect(parameters.required).toStrictEqual(['uri', 'start', 'end', 'text'])
   expect(parameters.properties).toHaveProperty('uri')
   expect(parameters.properties).toHaveProperty('start')
   expect(parameters.properties).toHaveProperty('end')
@@ -59,7 +59,7 @@ test('edit_file tool defines uri and range edit arguments', () => {
 test('rename tool defines oldUri and newUri arguments', () => {
   const renameTool = getTool('rename')
   const { parameters } = renameTool.function
-  expect(parameters.required).toEqual(['oldUri', 'newUri'])
+  expect(parameters.required).toStrictEqual(['oldUri', 'newUri'])
   expect(parameters.properties).toHaveProperty('oldUri')
   expect(parameters.properties).toHaveProperty('newUri')
 })
@@ -86,14 +86,14 @@ test('getWorkspaceUri description explains it is a prerequisite for file tools',
 test('search_text defines options object arguments for text search', () => {
   const searchTextTool = getTool('search_text')
   const { parameters } = searchTextTool.function
-  expect(parameters.required).toEqual(['options'])
+  expect(parameters.required).toStrictEqual(['options'])
   const optionsProperty = parameters.properties.options as {
     readonly type: string
     readonly required: readonly string[]
     readonly properties: Readonly<Record<string, unknown>>
   }
   expect(optionsProperty.type).toBe('object')
-  expect(optionsProperty.required).toEqual(['value', 'isRegex', 'matchCase', 'matchWholeWord', 'exclude'])
+  expect(optionsProperty.required).toStrictEqual(['value', 'isRegex', 'matchCase', 'matchWholeWord', 'exclude'])
   expect(optionsProperty.properties).toHaveProperty('value')
   expect(optionsProperty.properties).toHaveProperty('isRegex')
   expect(optionsProperty.properties).toHaveProperty('matchCase')
@@ -104,14 +104,14 @@ test('search_text defines options object arguments for text search', () => {
 test('run_in_terminal defines options object arguments for shell execution', () => {
   const runInTerminalTool = getTool('run_in_terminal')
   const { parameters } = runInTerminalTool.function
-  expect(parameters.required).toEqual(['options'])
+  expect(parameters.required).toStrictEqual(['options'])
   const optionsProperty = parameters.properties.options as {
     readonly type: string
     readonly required: readonly string[]
     readonly properties: Readonly<Record<string, unknown>>
   }
   expect(optionsProperty.type).toBe('object')
-  expect(optionsProperty.required).toEqual(['shell', 'command', 'explanation', 'goal'])
+  expect(optionsProperty.required).toStrictEqual(['shell', 'command', 'explanation', 'goal'])
   expect(optionsProperty.properties).toHaveProperty('shell')
   expect(optionsProperty.properties).toHaveProperty('command')
   expect(optionsProperty.properties).toHaveProperty('explanation')
@@ -121,7 +121,7 @@ test('run_in_terminal defines options object arguments for shell execution', () 
 test('glob defines baseUri and pattern arguments for file matching', () => {
   const globTool = getTool('glob')
   const { parameters } = globTool.function
-  expect(parameters.required).toEqual(['baseUri', 'pattern'])
+  expect(parameters.required).toStrictEqual(['baseUri', 'pattern'])
   const baseUriProperty = parameters.properties.baseUri as {
     readonly type: string
     readonly description: string
@@ -139,7 +139,7 @@ test('glob defines baseUri and pattern arguments for file matching', () => {
 test('rg defines ripgrep-style arguments for workspace search', () => {
   const rgTool = getTool('rg')
   const { parameters } = rgTool.function
-  expect(parameters.required).toEqual(['pattern'])
+  expect(parameters.required).toStrictEqual(['pattern'])
   expect(parameters.properties).toHaveProperty('pattern')
   expect(parameters.properties).toHaveProperty('path')
   expect(parameters.properties).toHaveProperty('output_mode')
@@ -149,7 +149,7 @@ test('rg defines ripgrep-style arguments for workspace search', () => {
 test('grep_search defines vscode-style grep arguments for workspace search', () => {
   const grepSearchTool = getTool('grep_search')
   const { parameters } = grepSearchTool.function
-  expect(parameters.required).toEqual(['query', 'isRegexp'])
+  expect(parameters.required).toStrictEqual(['query', 'isRegexp'])
   expect(parameters.properties).toHaveProperty('query')
   expect(parameters.properties).toHaveProperty('isRegexp')
   expect(parameters.properties).toHaveProperty('includePattern')
@@ -162,7 +162,7 @@ test('grep_search defines vscode-style grep arguments for workspace search', () 
 test('update_todo defines todos string argument for checklist updates', () => {
   const updateTodoTool = getTool('update_todo')
   const { parameters } = updateTodoTool.function
-  expect(parameters.required).toEqual(['todos'])
+  expect(parameters.required).toStrictEqual(['todos'])
   const todosProperty = parameters.properties.todos as {
     readonly type: string
   }
@@ -172,7 +172,7 @@ test('update_todo defines todos string argument for checklist updates', () => {
 test('spawn_subagent defines prompt string argument for subagent task delegation', () => {
   const spawnSubagentTool = getTool('spawn_subagent')
   const { parameters } = spawnSubagentTool.function
-  expect(parameters.required).toEqual(['prompt'])
+  expect(parameters.required).toStrictEqual(['prompt'])
   const promptProperty = parameters.properties.prompt as {
     readonly type: string
     readonly description: string

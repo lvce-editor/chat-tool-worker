@@ -26,13 +26,13 @@ test('executeRunInTerminalTool executes the shell command via terminal process',
     {} as never,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     exitCode: 0,
     stderr: '',
     stdout: 'hello from terminal',
   })
-  expect(rendererMockRpc.invocations).toEqual([['Workspace.getPath']])
-  expect(terminalProcessMockRpc.invocations).toEqual([
+  expect(rendererMockRpc.invocations).toStrictEqual([['Workspace.getPath']])
+  expect(terminalProcessMockRpc.invocations).toStrictEqual([
     [
       'Terminal.executeShellCommand',
       {
@@ -68,13 +68,13 @@ test('executeRunInTerminalTool returns terminal process error results', async ()
     {} as never,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     errorCode: 'ENOENT',
     errorMessage: 'spawn /bin/missing ENOENT',
     errorStack: 'Error: spawn /bin/missing ENOENT',
   })
-  expect(rendererMockRpc.invocations).toEqual([['Workspace.getPath']])
-  expect(terminalProcessMockRpc.invocations).toEqual([
+  expect(rendererMockRpc.invocations).toStrictEqual([['Workspace.getPath']])
+  expect(terminalProcessMockRpc.invocations).toStrictEqual([
     [
       'Terminal.executeShellCommand',
       {
@@ -98,7 +98,7 @@ test('executeRunInTerminalTool validates options object shape', async () => {
     {} as never,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: options must include shell (string), command (string), explanation (string), and goal (string).',
   })
 })

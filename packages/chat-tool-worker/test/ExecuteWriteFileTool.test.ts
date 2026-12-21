@@ -4,42 +4,42 @@ import { executeWriteFileTool } from '../src/parts/ExecuteWriteFileTool/ExecuteW
 
 test('executeWriteFileTool rejects non-object args', async () => {
   const result = await executeWriteFileTool(null as never, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: args must be an object.',
   })
 })
 
 test('executeWriteFileTool rejects missing uri', async () => {
   const result = await executeWriteFileTool({ content: '' }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Missing required argument: uri',
   })
 })
 
 test('executeWriteFileTool rejects missing content', async () => {
   const result = await executeWriteFileTool({ uri: 'file:///workspace/file.txt' }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Missing required argument: content',
   })
 })
 
 test('executeWriteFileTool rejects non-string uri values', async () => {
   const result = await executeWriteFileTool({ content: '', uri: 42 }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: uri must be a string.',
   })
 })
 
 test('executeWriteFileTool rejects non-string content values', async () => {
   const result = await executeWriteFileTool({ content: 42, uri: 'file:///workspace/file.txt' }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: content must be a string.',
   })
 })
 
 test('executeWriteFileTool rejects relative path values', async () => {
   const result = await executeWriteFileTool({ content: '', uri: '/test/playground/index.js' }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: uri must be an absolute URI.',
     errorCode: 'E_INVALID_URI',
   })
@@ -47,7 +47,7 @@ test('executeWriteFileTool rejects relative path values', async () => {
 
 test('executeWriteFileTool rejects malformed absolute uris', async () => {
   const result = await executeWriteFileTool({ content: '', uri: 'invalid://[' }, {} as never)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: 'Invalid argument: invalid URL.',
     errorCode: 'E_INVALID_URI',
   })
@@ -82,12 +82,12 @@ test('executeWriteFileTool writes file and returns ok payload', async () => {
   expect(called).toBe(1)
   expect(calledWithUri).toBe(uri)
   expect(calledWithContent).toBe(content)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.exists', uri],
     ['FileSystem.readFile', uri],
     ['FileSystem.writeFile', uri, content],
   ])
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     addedLines: 1,
     ok: true,
     removedLines: 0,
@@ -118,11 +118,11 @@ test('executeWriteFileTool returns diff counts when writing a new file', async (
   expect(existsCalled).toBe(1)
   expect(readCalled).toBe(0)
   expect(writeCalled).toBe(1)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.exists', uri],
     ['FileSystem.writeFile', uri, content],
   ])
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     addedLines: 2,
     ok: true,
     removedLines: 0,
@@ -143,7 +143,7 @@ test('executeWriteFileTool returns error payload when renderer worker write fail
   })
   const result = await executeWriteFileTool({ content: 'x', uri }, {} as never)
   expect(called).toBe(1)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.exists', uri],
     ['FileSystem.readFile', uri],
     ['FileSystem.writeFile', uri, 'x'],

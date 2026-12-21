@@ -9,10 +9,10 @@ test('executeGetWorkspaceUriTool returns the workspace uri when renderer already
 
   const result = await executeGetWorkspaceUriTool({}, {} as never)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     workspaceUri: 'file:///tmp/folder',
   })
-  expect(mockRpc.invocations).toEqual([['Workspace.getPath']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.getPath']])
 })
 
 test('executeGetWorkspaceUriTool converts absolute file system paths to file uris', async () => {
@@ -22,10 +22,10 @@ test('executeGetWorkspaceUriTool converts absolute file system paths to file uri
 
   const result = await executeGetWorkspaceUriTool({}, {} as never)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     workspaceUri: 'file:///tmp/folder',
   })
-  expect(mockRpc.invocations).toEqual([['Workspace.getPath']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.getPath']])
 })
 
 test('executeGetWorkspaceUriTool returns error payload when workspace uri lookup fails', async () => {
@@ -40,5 +40,5 @@ test('executeGetWorkspaceUriTool returns error payload when workspace uri lookup
   expect(result).toMatchObject({
     error: expect.any(String),
   })
-  expect(mockRpc.invocations).toEqual([['Workspace.getPath']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.getPath']])
 })

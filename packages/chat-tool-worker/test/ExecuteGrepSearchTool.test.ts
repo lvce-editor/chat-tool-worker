@@ -51,7 +51,7 @@ test('executeGrepSearchTool uses search-process for file workspaces', async () =
 
   expect(called).toBe(1)
   expect(calledWithMethod).toBe('TextSearch.search')
-  expect(calledWithOptions).toEqual({
+  expect(calledWithOptions).toStrictEqual({
     maxSearchResults: 25,
     ripGrepArgs: [
       '--hidden',
@@ -75,7 +75,7 @@ test('executeGrepSearchTool uses search-process for file workspaces', async () =
     ],
     searchDir: '/workspace',
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Workspace.getPath'],
     [
       'SearchProcess.invoke',
@@ -106,7 +106,7 @@ test('executeGrepSearchTool uses search-process for file workspaces', async () =
       },
     ],
   ])
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     result: 'src/main.ts:12:const searchText = true',
   })
 })
@@ -145,7 +145,7 @@ test('executeGrepSearchTool formats file workspace results as xml', async () => 
     options,
   )
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Workspace.getPath'],
     [
       'SearchProcess.invoke',
@@ -174,7 +174,7 @@ test('executeGrepSearchTool formats file workspace results as xml', async () => 
       },
     ],
   ])
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     result: '1 matches\n<match path="/workspace/src/main.ts" line="12">\nconst searchText = true\n</match>',
   })
 })
@@ -198,7 +198,7 @@ test('executeGrepSearchTool formats memory workspace results as json', async () 
     options,
   )
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Workspace.getPath'],
     [
       'ExtensionHostTextSearch.textSearchMemory2',
@@ -218,7 +218,7 @@ test('executeGrepSearchTool formats memory workspace results as json', async () 
       '',
     ],
   ])
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     count: 1,
     matches: [
       {
@@ -250,7 +250,7 @@ test('executeGrepSearchTool returns empty structured json results when no matche
     options,
   )
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Workspace.getPath'],
     [
       'SearchProcess.invoke',
@@ -279,7 +279,7 @@ test('executeGrepSearchTool returns empty structured json results when no matche
       },
     ],
   ])
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     count: 0,
     matches: [],
     matchesFound: false,
@@ -308,7 +308,7 @@ test('executeGrepSearchTool uses memory search for non-file workspaces', async (
   )
 
   expect(fallbackCalled).toBe(1)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Workspace.getPath'],
     [
       'ExtensionHostTextSearch.textSearchMemory2',
@@ -345,7 +345,7 @@ test('executeGrepSearchTool uses memory search for non-file workspaces', async (
       '',
     ],
   ])
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     result: 'src/main.ts: const fromMemory = true',
   })
 })
@@ -359,7 +359,7 @@ test('executeGrepSearchTool validates grep_search argument shape', async () => {
     {} as never,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error:
       'Invalid argument: grep_search requires query (string), isRegexp (boolean), optional includePattern (string), optional maxResults (number), optional includeIgnoredFiles (boolean), optional useDefaultExcludes (boolean), and optional outputFormat ("xml" | "json").',
   })
@@ -375,7 +375,7 @@ test('executeGrepSearchTool rejects unsupported outputFormat values', async () =
     {} as never,
   )
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error:
       'Invalid argument: grep_search requires query (string), isRegexp (boolean), optional includePattern (string), optional maxResults (number), optional includeIgnoredFiles (boolean), optional useDefaultExcludes (boolean), and optional outputFormat ("xml" | "json").',
   })
@@ -401,7 +401,7 @@ test('executeGrepSearchTool can disable default excludes', async () => {
     options,
   )
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Workspace.getPath'],
     [
       'SearchProcess.invoke',
@@ -426,7 +426,7 @@ test('executeGrepSearchTool can disable default excludes', async () => {
       },
     ],
   ])
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     result: 'No matches found.',
   })
 })
